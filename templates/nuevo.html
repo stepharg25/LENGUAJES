@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Nuevo Cliente</title>
+
+<style>
+body { font-family: Cambria; margin:0; background:#f4f6fb; }
+
+header {
+    background: linear-gradient(90deg, #2617ac, #0d86b7, #2617ac, #24c5ee);
+    padding: 30px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.form-container {
+    width: 40%;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 20px;
+    background: #2617ac;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<header>Crear Cliente</header>
+
+<div class="form-container">
+<form action="/crear" method="POST">
+
+<input type="text" name="nombre" placeholder="Nombre" required>
+<input type="text" name="telefono" placeholder="Teléfono">
+<input type="email" name="correo" placeholder="Correo">
+<input type="text" name="direccion" placeholder="Dirección">
+
+<select id="pais" required>
+    <option value="">Seleccione País</option>
+    {% for p in paises %}
+        <option value="{{ p[0] }}">{{ p[1] }}</option>
+    {% endfor %}
+</select>
+
+<select id="provincia" required></select>
+<select id="canton" required></select>
+<select name="distrito_id" id="distrito" required></select>
+
+<button type="submit">Guardar</button>
+
+</form>
+</div>
+
+<script>
+
+// Función para limpiar selects
+function limpiarSelect(id, texto) {
+    let select = document.getElementById(id);
+    select.innerHTML = `<option value="">${texto}</option>`;
+}
+
+// ===============================
+// PROVINCIAS
+// ===============================
+document.getElementById("pais").addEventListener("change", function() {
+
+    let paisId = this.value;
+
+    limpiarSelect("provincia", "Seleccione Provincia");
+    limpiarSelect("canton", "Seleccione Cantón");
+    limpiarSelect("distrito", "Seleccione Distrito");
+
+    if (paisId === "") return;
+
+    fetch("/api/provincias/" + paisId)
+    .then(res => res.json())
+    .then(data => {
+        let provincia = document.getElementById("provincia");
+
+        data.forEach(p => {
+            provincia.innerHTML += `<option value="${p[0]}">${p[1]}</option>`;
+        });
+    });
+});
+
+// ===============================
+// CANTONES
+// ===============================
+document.getElementById("provincia").addEventListener("change", function() {
+
+    let provinciaId = this.value;
+
+    limpiarSelect("canton", "Seleccione Cantón");
+    limpiarSelect("distrito", "Seleccione Distrito");
+
+    if (provinciaId === "") return;
+
+    fetch("/api/cantones/" + provinciaId)
+    .then(res => res.json())
+    .then(data => {
+        let canton = document.getElementById("canton");
+
+        data.forEach(c => {
+            canton.innerHTML += `<option value="${c[0]}">${c[1]}</option>`;
+        });
+    });
+});
+
+// ===============================
+// DISTRITOS
+// ===============================
+document.getElementById("canton").addEventListener("change", function() {
+
+    let cantonId = this.value;
+
+    limpiarSelect("distrito", "Seleccione Distrito");
+
+    if (cantonId === "") return;
+
+    fetch("/api/distritos/" + cantonId)
+    .then(res => res.json())
+    .then(data => {
+        let distrito = document.getElementById("distrito");
+
+        data.forEach(d => {
+            distrito.innerHTML += `<option value="${d[0]}">${d[1]}</option>`;
+        });
+    });
+});
+
+</script>
+
+</body>
+</html>

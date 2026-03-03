@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clientes</title>
+    <style>
+        body {
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif, sans-serif;
+            margin: 0;
+            background: #f4f6fb;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            background: linear-gradient(90deg, #2617ac, #0d86b7, #2617ac, #24c5ee);
+            background-size: 300% 300%;
+            animation: gradient-animation 8s ease infinite;
+            padding: 30px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #2617ac;
+            color: white;
+        }
+
+        .btn-edit {
+            background: #0d86b7;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #e63946;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: #0d86b7;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        footer {
+            background: linear-gradient(90deg, #2617ac, #0d86b7, #2617ac, #24c5ee);
+            background-size: 300% 300%;
+            animation: gradient-animation 8s ease infinite;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    Gestión de Clientes
+</header>
+
+<div class="container">
+
+    <a href="/nuevo">
+        <button class="btn btn-primary">+ Nuevo Cliente</button>
+    </a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Dirección</th>
+            <th>Acciones</th>
+        </tr>
+
+        {% for c in clientes %}
+        <tr>
+            <td>{{ c[0] }}</td>
+            <td>{{ c[1] }}</td>
+            <td>{{ c[2] }}</td>
+            <td>{{ c[3] }}</td>
+            <td>{{ c[4] }}</td>
+            <td>
+                <a href="/editar/{{ c[0] }}">
+                    <button class="btn btn-edit">Editar</button>
+                </a>
+
+                <form action="/eliminar/{{ c[0] }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-delete" onclick="return confirmar()">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+<footer>
+    CRUD Flask + Oracle Autonomous 🚀
+</footer>
+
+<script>
+    function confirmar() {
+        return confirm("¿Seguro que deseas eliminar este cliente?");
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar Cliente</title>
+    <style>
+        body { font-family: Cambria; margin: 0; background: #f4f6fb; }
+
+        header {
+            background: linear-gradient(90deg, #2617ac, #0d86b7, #2617ac, #24c5ee);
+            padding: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .form-container {
+            width: 40%;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #0d86b7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>Editar Cliente</header>
+
+<div class="form-container">
+    <form action="/actualizar/{{ cliente[0] }}" method="POST">
+        <input type="text" name="nombre" value="{{ cliente[1] }}" required>
+        <input type="text" name="telefono" value="{{ cliente[2] }}">
+        <input type="email" name="correo" value="{{ cliente[3] }}">
+        <input type="text" name="direccion" value="{{ cliente[4] }}">
+
+        <button type="submit">Actualizar</button>
+    </form>
+</div>
+
+</body>
+</html>
